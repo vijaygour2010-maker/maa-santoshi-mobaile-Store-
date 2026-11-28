@@ -277,4 +277,26 @@ render();
 </script>
 </body>
 </html><!-- ADMIN LOGIN -->
+<!-- ADMIN LOGIN SABSE NEECHE -->
+<div style="text-align:center; margin:20px; padding:15px; border:1px solid #ddd; border-radius:10px;">
+  <h3>Admin Login</h3>
+  <input type="password" id="adminPass" placeholder="Password " style="padding:10px; width:70%;">
+  <br><br>
+  <button onclick="checkAdmin()" style="padding:10px 20px; background:#000; color:#fff; border-radius:8px;">Login</button>
+  <p id="wrongPass" style="color:red; display:none;">Galat Password hai!</p>
+</div>
 
+<div id="adminPanel" style="display:none;">
+  <!-- Yaha tera purana Admin Panel wala Add Product wala code aayega -->
+</div>
+
+<script>
+function checkAdmin(){
+  var pass = document.getElementById("adminPass").value;
+  if(pass === "Balkaribalaji"){
+    document.getElementById("adminPanel").style.display = "block";
+  } else {
+    document.getElementById("wrongPass").style.display = "block";
+  }
+}
+</script>
