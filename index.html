@@ -6,7 +6,29 @@
 <title>Maa Santoshi Mobile</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f4f5f7;color:#222}
+  <script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyA97nZajP5VHlmbRFM_H_hvD_iDH_IxKOs",
+    authDomain: "maasantoshimobile-9ea29.firebaseapp.com",
+    projectId: "maasantoshimobile-9ea29",
+    storageBucket: "maasantoshimobile-9ea29.firebasestorage.app",
+    messagingSenderId: "735378463344",
+    appId: "1:735378463344:web:86bee0fc617808742172b5",
+    measurementId: "G-BTQ9DD0ME8"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>body{margin:0;font-family:Arial;background:#f4f5f7;color:#222}
 header{background:#111;color:white;text-align:center;padding:24px 12px}
 header h1{color:#e5bd62;margin:0}
 nav{background:#222;padding:12px;text-align:center;color:white}
