@@ -3,298 +3,224 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Maa Santoshi Mobile</title>
+<title>Maa Santoshi Mobile Store - Osian</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f4f5f7;color:#222}
-header{background:#111;color:white;text-align:center;padding:24px 12px}
-header h1{color:#e5bd62;margin:0}
-nav{background:#222;padding:12px;text-align:center;color:white}
-.container{max-width:1100px;margin:auto;padding:15px}
-h2{margin-top:25px}
-input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:8px}
-button{padding:11px 14px;border:0;border-radius:8px;background:#171717;color:white;cursor:pointer;margin:4px}
-button:hover{background:#a77c24}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
-.category,.variant,.admin,.cart{background:white;padding:14px;border-radius:12px;box-shadow:0 2px 8px #ddd}
-.category h3{color:#a77c24;margin-top:0}
-.variant{box-shadow:none;border:1px solid #eee;margin-top:10px}
-.variant img{width:100%;height:150px;object-fit:contain;background:#f5f5f5;border-radius:8px}
-.price{font-size:21px;font-weight:bold;color:#168044}
-.small{font-size:13px;color:#666}
-.admin{margin-top:25px}
-.cart{margin-top:25px}
-.cart-item{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid #ddd;padding:10px 0}
-.green{background:#168044}
-.gold{background:#a77c24}
-footer{text-align:center;background:#111;color:white;padding:20px;margin-top:30px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f4f4f4}
+header{background:#ff6600;color:#fff;padding:15px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{font-size:22px}
+header p{font-size:13px;margin-top:3px}
+.search{padding:10px;background:#fff;display:flex;gap:8px}
+.search input{flex:1;padding:10px;border:1px solid #ddd;border-radius:8px}
+.search button{padding:10px 15px;background:#000;color:#fff;border:none;border-radius:8px}
+.cats{display:flex;gap:8px;overflow:auto;padding:10px;background:#fff}
+.cats button{white-space:nowrap;padding:8px 14px;border:1px solid #ddd;background:#fff;border-radius:20px;cursor:pointer}
+.cats button.active{background:#000;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.1);padding-bottom:10px}
+.card img{width:100%;height:160px;object-fit:cover;background:#eee}
+.card h3{font-size:14px;padding:8px 8px 2px}
+.card p{font-size:12px;color:#666;padding:0 8px}
+.price{font-size:16px!important;color:#000!important;font-weight:bold;padding:5px 8px!important}
+.card button{margin:5px 8px;padding:9px;width:calc(100% - 16px);border:none;border-radius:8px;cursor:pointer;font-weight:bold}
+.buy{background:#25D366;color:#fff}
+.addcart{background:#000;color:#fff}
+.empty{text-align:center;padding:40px;color:#777;background:#fff;margin:10px;border-radius:10px}
+.cartbar{position:fixed;bottom:0;left:0;right:0;background:#000;color:#fff;padding:12px;text-align:center;display:none;cursor:pointer;z-index:20}
+.admin-login{background:#fff;margin:10px;padding:15px;border-radius:12px;text-align:center}
+.admin-login input{padding:10px;width:70%;border:1px solid #ddd;border-radius:8px}
+.admin-login button{padding:10px 20px;background:#000;color:#fff;border:none;border-radius:8px;margin-top:10px}
+#adminPanel{display:none;background:#fff;margin:10px;padding:15px;border-radius:12px}
+#adminPanel input,#adminPanel select,#adminPanel textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
+#adminPanel button{padding:10px;width:100%;background:#ff6600;color:#fff;border:none;border-radius:8px;font-weight:bold;margin-top:5px}
+.admin-item{display:flex;justify-content:space-between;background:#f9f9f9;padding:8px;border-radius:8px;margin-top:6px;font-size:13px}
+.footer{text-align:center;padding:20px;color:#777;font-size:12px;padding-bottom:70px}
 </style>
 </head>
 <body>
+
 <header>
-<h1>MAA SANTOSHI MOBILE</h1>
-<p>Mobile Accessories & Electronics</p>
+<h1>🙏 Maa Santoshi Mobile Store</h1>
+<p>Osian, Rajasthan | Best Price | WhatsApp Order</p>
 </header>
 
-<nav>HOME | PRODUCTS | SHOPPING CART</nav>
-
-<div class="container">
-
-<h2>Our Products</h2>
-<input id="search" placeholder="Search products or models..." oninput="render()">
-<div class="products" id="products"></div>
-
-<div class="cart" id="cart">
-<h2>🛒 Shopping Cart</h2>
-<div id="cartItems">Cart is empty</div>
-<h3 id="total">Total: ₹0</h3>
-<input id="customer" placeholder="Your Name">
-<input id="phone" placeholder="Your Mobile Number">
-<button class="green" onclick="orderWhatsApp()">Order on WhatsApp</button>
+<div class="search">
+<input type="text" id="searchBox" placeholder="Mobile dhoondo... Vivo, Oppo, Samsung" oninput="renderProducts()">
+<button onclick="renderProducts()">Search</button>
 </div>
 
-<div class="admin">
-<h2>⚙️ Admin Panel</h2>
-<p class="small">Add new models and update product details.</p>
-
-<h3>Add New Product Category</h3>
-<input id="newCategory" placeholder="New Product Name">
-<button onclick="addCategory()">Add Category</button>
-
-<hr>
-<h3>Add Product Model</h3>
-<select id="category"></select>
-<input id="model" placeholder="Model Name">
-<input id="price" type="number" placeholder="Price ₹">
-<input id="watt" placeholder="Watt / Capacity / Details">
-<input id="warranty" placeholder="Warranty (e.g. 12 Months / No Warranty)">
-<label>Upload Product Photo</label>
-<input id="photo" type="file" accept="image/*">
-<button class="gold" onclick="addModel()">Add Model</button>
-
-<h3>Manage Models</h3>
-<div id="manage"></div>
-</div>
+<div class="cats" id="catBar">
+<button class="active" onclick="filterCat('All',this)">All</button>
+<button onclick="filterCat('Mobile',this)">Mobile</button>
+<button onclick="filterCat('Accessories',this)">Accessories</button>
+<button onclick="filterCat('Charger',this)">Charger</button>
+<button onclick="filterCat('Cover',this)">Cover</button>
+<button onclick="filterCat('Earphone',this)">Earphone</button>
 </div>
 
-<footer>
-MAA SANTOSHI MOBILE<br>
-Thank You For Shopping!
-</footer>
+<div id="productList" class="grid"></div>
+<div id="emptyMsg" class="empty" style="display:none;">Abhi koi product nahi hai.<br>Admin neeche se product add karega.</div>
+
+<div class="cartbar" id="cartBar" onclick="checkoutWhatsApp()">🛒 Cart me <span id="cartCount">0</span> item hai - WhatsApp pe Order karein</div>
+
+<!-- ADMIN LOGIN - CUSTOMER KO SIRF YE DIKHEGA -->
+<div class="admin-login">
+<h3>Admin Login</h3>
+<p style="font-size:12px;color:#777;margin:5px 0;">Sirf dukaan malik ke liye</p>
+<input type="password" id="adminPass" placeholder="Password daalo">
+<br>
+<button onclick="checkAdmin()">Login</button>
+<p id="wrongPass" style="color:red;display:none;margin-top:8px;">Galat Password hai!</p>
+</div>
+
+<!-- ADMIN PANEL - SIRF PASSWORD KE BAAD KHULEGA -->
+<div id="adminPanel">
+<h2>Admin Panel</h2>
+<p style="font-size:12px;color:green;">Login ho gaya! Ab product add karo.</p>
+<hr><br>
+<h3>Add New Product</h3>
+<select id="pCat">
+<option value="Mobile">Mobile</option>
+<option value="Accessories">Accessories</option>
+<option value="Charger">Charger</option>
+<option value="Cover">Cover</option>
+<option value="Earphone">Earphone</option>
+</select>
+<input type="text" id="pName" placeholder="Product Name - jaise Vivo Y200">
+<input type="number" id="pPrice" placeholder="Price - jaise 12999">
+<input type="text" id="pDetail" placeholder="Detail - jaise 8GB RAM, 128GB">
+<label style="font-size:13px;">Product Photo:</label>
+<input type="file" id="pImage" accept="image/*">
+<button onclick="addProduct()">+ Add Product</button>
+
+<h3 style="margin-top:20px;">Mere Products (Delete karne ke liye)</h3>
+<div id="adminList"></div>
+<button onclick="logoutAdmin()" style="background:#000;">Logout</button>
+</div>
+
+<div class="footer">
+Maa Santoshi Mobile Store - Osian<br>
+WhatsApp: 8769878196 | Call karke bhi order kar sakte ho
+</div>
 
 <script>
-const initialNames=[
-"Cable","Earbuds","Neckband","Charger","Power Bank",
-"Headphone","Selfie Stick","Speaker","Glasses","Sheet",
-"Cover","Earphone","Smart Watch","Mobile Stand"
-];
+var myWhatsApp = "918769878196";
+var adminPassword = "Balkaribalaji";
+var currentCat = "All";
+var cart = [];
 
-let categories=JSON.parse(localStorage.getItem("ms_categories"))||initialNames;
-let models=JSON.parse(localStorage.getItem("ms_models"))||[];
-let cart=JSON.parse(localStorage.getItem("ms_cart"))||[];
-
-function save(){
-try{
-localStorage.setItem("ms_categories",JSON.stringify(categories));
-localStorage.setItem("ms_models",JSON.stringify(models));
-localStorage.setItem("ms_cart",JSON.stringify(cart));
-}catch(e){
-alert("Storage full. Try a smaller photo.");
+function getProducts(){
+  var p = localStorage.getItem("santoshi_products");
+  return p ? JSON.parse(p) : [];
 }
+function saveProducts(list){
+  localStorage.setItem("santoshi_products", JSON.stringify(list));
 }
-
-function render(){
-let search=document.getElementById("search").value.toLowerCase();
-document.getElementById("products").innerHTML=categories.map((cat,ci)=>{
-let list=models.map((m,i)=>({...m,index:i}))
-.filter(m=>m.category===cat &&
-(cat.toLowerCase().includes(search) ||
-m.name.toLowerCase().includes(search)));
-
-if(search && !cat.toLowerCase().includes(search) &&
-!list.length)return "";
-
-return `<div class="category">
-<h3>${cat}</h3>
-${list.length?list.map(m=>`
-<div class="variant">
-${m.photo?`<img src="${m.photo}">`:
-`<div style="height:100px;display:grid;place-items:center;background:#eee">No Photo</div>`}
-<h4>${m.name}</h4>
-<div class="price">₹${m.price}</div>
-<p class="small">${m.watt||"Details not set"}</p>
-<p class="small">Warranty: ${m.warranty||"Not Set"}</p>
-<button class="green" onclick="addCart(${m.index})">Add to Cart</button>
-</div>`).join(""):`<p class="small">Models coming soon. Please check later.</p>`}
-</div>`;
-}).join("");
-renderManage();
-renderCart();
+function filterCat(cat, btn){
+  currentCat = cat;
+  var btns = document.querySelectorAll(".cats button");
+  btns.forEach(function(b){b.classList.remove("active")});
+  if(btn) btn.classList.add("active");
+  renderProducts();
 }
-
-function updateCategory(){
-document.getElementById("category").innerHTML=
-categories.map(c=>`<option value="${c}">${c}</option>`).join("");
+function renderProducts(){
+  var list = getProducts();
+  var search = document.getElementById("searchBox").value.toLowerCase();
+  var box = document.getElementById("productList");
+  var empty = document.getElementById("emptyMsg");
+  box.innerHTML = "";
+  var filtered = list.filter(function(item){
+    var matchCat = (currentCat==="All" || item.cat===currentCat);
+    var matchSearch = item.name.toLowerCase().includes(search);
+    return matchCat && matchSearch;
+  });
+  if(filtered.length===0){
+    empty.style.display="block";
+  } else {
+    empty.style.display="none";
+    filtered.forEach(function(item, idx){
+      var div = document.createElement("div");
+      div.className="card";
+      div.innerHTML = '<img src="'+item.img+'"><h3>'+item.name+'</h3><p>'+item.detail+' | '+item.cat+'</p><p class="price">₹'+item.price+'</p><button class="buy" onclick="buyNow(\''+item.name+'\',\''+item.price+'\')">WhatsApp pe Order</button><button class="addcart" onclick="addToCart(\''+item.name+'\',\''+item.price+'\')">Add to Cart</button>';
+      box.appendChild(div);
+    });
+  }
+  renderAdminList();
 }
-
-function addCategory(){
-let n=document.getElementById("newCategory").value.trim();
-if(!n)return alert("Product name enter karo");
-if(categories.includes(n))return alert("Already exists");
-categories.push(n);
-document.getElementById("newCategory").value="";
-save();updateCategory();render();
+function buyNow(name, price){
+  var msg = "Hello, mujhe "+name+" chahiye - Rs "+price+" | Maa Santoshi Mobile Store";
+  window.open("https://wa.me/"+myWhatsApp+"?text="+encodeURIComponent(msg));
 }
-
-function addModel(){
-let category=document.getElementById("category").value;
-let name=document.getElementById("model").value.trim();
-let price=Number(document.getElementById("price").value);
-let watt=document.getElementById("watt").value;
-let warranty=document.getElementById("warranty").value;
-let file=document.getElementById("photo").files[0];
-
-if(!name)return alert("Model name enter karo");
-if(!document.getElementById("price").value)return alert("Price enter karo");
-
-function finish(photo){
-models.push({category,name,price,watt,warranty,photo});
-save();clearForm();render();
-alert("Model added!");
+function addToCart(name, price){
+  cart.push({name:name, price:price});
+  document.getElementById("cartCount").innerText = cart.length;
+  document.getElementById("cartBar").style.display="block";
+  alert(name+" Cart me add ho gaya!");
 }
-
-if(file){
-if(file.size>1500000)return alert("Photo 1.5 MB se chhoti rakho");
-let reader=new FileReader();
-reader.onload=e=>finish(e.target.result);
-reader.readAsDataURL(file);
-}else finish("");
+function checkoutWhatsApp(){
+  if(cart.length===0) return;
+  var msg = "Hello, mujhe ye order karna hai:\n";
+  cart.forEach(function(c, i){ msg += (i+1)+". "+c.name+" - Rs "+c.price+"\n"; });
+  window.open("https://wa.me/"+myWhatsApp+"?text="+encodeURIComponent(msg));
 }
-
-function clearForm(){
-["model","price","watt","warranty","photo"].forEach(id=>
-document.getElementById(id).value="");
+function checkAdmin(){
+  var pass = document.getElementById("adminPass").value;
+  if(pass === adminPassword){
+    document.getElementById("adminPanel").style.display="block";
+    document.getElementById("wrongPass").style.display="none";
+    alert("Login ho gaya!");
+    window.scrollTo(0, document.getElementById("adminPanel").offsetTop);
+  } else {
+    document.getElementById("wrongPass").style.display="block";
+  }
 }
-
-function renderManage(){
-document.getElementById("manage").innerHTML=models.map((m,i)=>`
-<div class="variant">
-<b>${m.category} - ${m.name}</b>
-<p>₹${m.price} | ${m.warranty||"Warranty not set"}</p>
-<button onclick="editModel(${i})">Edit</button>
-<button onclick="deleteModel(${i})">Delete</button>
-</div>`).join("");
+function logoutAdmin(){
+  document.getElementById("adminPanel").style.display="none";
+  document.getElementById("adminPass").value="";
+  alert("Logout ho gaya!");
 }
-
-function editModel(i){
-let m=models[i];
-let name=prompt("Model name",m.name);
-if(name===null)return;
-let price=prompt("Price",m.price);
-if(price===null)return;
-let watt=prompt("Watt / Details",m.watt);
-if(watt===null)return;
-let warranty=prompt("Warranty",m.warranty);
-if(warranty===null)return;
-m.name=name;m.price=Number(price)||0;
-m.watt=watt;m.warranty=warranty;
-save();render();
+function addProduct(){
+  var cat = document.getElementById("pCat").value;
+  var name = document.getElementById("pName").value;
+  var price = document.getElementById("pPrice").value;
+  var detail = document.getElementById("pDetail").value || "Best Quality";
+  var file = document.getElementById("pImage").files[0];
+  if(!name || !price){ alert("Naam aur Price to daalo!"); return; }
+  if(!file){ alert("Photo bhi chunna hai!"); return; }
+  var reader = new FileReader();
+  reader.onload = function(e){
+    var list = getProducts();
+    list.push({cat:cat, name:name, price:price, detail:detail, img:e.target.result});
+    saveProducts(list);
+    document.getElementById("pName").value="";
+    document.getElementById("pPrice").value="";
+    document.getElementById("pDetail").value="";
+    document.getElementById("pImage").value="";
+    alert("Product add ho gaya!");
+    renderProducts();
+  };
+  reader.readAsDataURL(file);
 }
-
-function deleteModel(i){
-if(confirm("Delete this model?")){
-models.splice(i,1);save();render();
+function renderAdminList(){
+  var list = getProducts();
+  var box = document.getElementById("adminList");
+  if(!box) return;
+  box.innerHTML="";
+  list.forEach(function(item, i){
+    var d = document.createElement("div");
+    d.className="admin-item";
+    d.innerHTML = "<span>"+item.name+" - ₹"+item.price+"</span><button style='width:auto;padding:5px 10px;background:red;' onclick='deleteProduct("+i+")'>Delete</button>";
+    box.appendChild(d);
+  });
 }
+function deleteProduct(i){
+  if(!confirm("Delete karna hai?")) return;
+  var list = getProducts();
+  list.splice(i,1);
+  saveProducts(list);
+  renderProducts();
 }
-
-function addCart(i){
-let found=cart.find(c=>c.index===i);
-if(found)found.qty++;
-else cart.push({index:i,qty:1});
-save();renderCart();
-}
-
-function changeQty(i,n){
-let item=cart.find(c=>c.index===i);
-if(!item)return;
-item.qty+=n;
-if(item.qty<=0)cart=cart.filter(c=>c.index!==i);
-save();renderCart();
-}
-
-function renderCart(){
-let total=0;
-let html=cart.map(c=>{
-let m=models[c.index];
-if(!m)return "";
-let sum=m.price*c.qty;
-total+=sum;
-return `<div class="cart-item">
-<div><b>${m.category} - ${m.name}</b><br>
-₹${m.price} × ${c.qty}</div>
-<div>
-<button onclick="changeQty(${c.index},-1)">−</button>
-${c.qty}
-<button onclick="changeQty(${c.index},1)">+</button>
-</div>
-</div>`;
-}).join("");
-document.getElementById("cartItems").innerHTML=html||"Cart is empty";
-document.getElementById("total").innerText="Total: ₹"+total;
-}
-
-function orderWhatsApp(){
-if(!cart.length)return alert("Cart empty hai");
-let customer=document.getElementById("customer").value.trim();
-let phone=document.getElementById("phone").value.trim();
-if(!customer||!phone)return alert("Name aur mobile number bharo");
-
-let total=0;
-let message="MAA SANTOSHI MOBILE ORDER%0A";
-message+="Customer: "+encodeURIComponent(customer)+"%0A";
-message+="Mobile: "+encodeURIComponent(phone)+"%0A%0A";
-
-cart.forEach(c=>{
-let m=models[c.index];
-if(!m)return;
-total+=m.price*c.qty;
-message+=encodeURIComponent(m.category+" - "+m.name+
-" x "+c.qty+" = ₹"+(m.price*c.qty))+"%0A";
-});
-message+="%0ATotal: ₹"+total;
-
-let whatsappNumber="91XXXXXXXXXX";
-if(whatsappNumber==="91+8769878196"){
-return alert("Admin: WhatsApp number abhi set karna baaki hai.");
-window.open("https://wa.me/"+whatsappNumber+"?text="+message,"_blank");
-updateCategory();
-render();
+renderProducts();
 </script>
 </body>
-</html><!-- 
-<div style="text-align:center; margin:20px; padding:15px; border:1px solid #ddd; border-radius:10px;">
-  <h3>Admin Login</h3>
-  <input type="password" id="adminPass" placeholder="Password " style="padding:10px; width:70%;">
-  <br><br>
-  <button onclick="checkAdmin()" style="padding:10px 20px; background:#000; color:#fff; border-radius:8px;">Login</button>
-  <p id="wrongPass" style="color:red; display:none;">Galat Password hai!</p>
-</div>
-<div id="adminPanel" style="display:none;">
-</div>
-<script>
-function checkAdmin(){
-  var pass = document.getElementById("adminPass").value;
-  if(pass === "Balkaribalaji"){
-    document.getElementById("adminPanel").style.display = "block";
-  } else {
-    document.getElementById("wrongPass").style.display = "block";
-</script>
-<script>
-function checkAdmin(){
-  var pass = document.getElementById("adminPass").value;
-  if(pass === "Balkaribalaji"){
-    document.getElementById("adminPanel").style.display = "block";
-    alert("Login ho gaya!");
-  } else {
-    alert("Galat Password hai!");
-</script>
+</html>
