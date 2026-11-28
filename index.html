@@ -4,91 +4,112 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Maa Santoshi Mobile</title>
+
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 body{
- margin:0;
  font-family:Arial,sans-serif;
- background:#f3f6fb;
- color:#17233c;
+ background:#f4f6fb;
+ color:#152442;
 }
 header{
  background:#10264b;
  color:white;
- padding:22px 15px;
+ padding:22px 12px;
  text-align:center;
 }
-header h1{margin:0;color:#ffd66b}
+header h1{color:#ffd66b;font-size:26px}
+header p{margin-top:7px}
 nav{
  background:#183b70;
- padding:13px;
+ padding:14px;
  text-align:center;
+ position:sticky;top:0;
 }
 nav a{
  color:white;text-decoration:none;
- margin:0 9px;font-size:14px;
+ margin:0 10px;font-size:14px;
 }
 .hero{
  background:linear-gradient(135deg,#10264b,#2879d8);
  color:white;text-align:center;
- padding:45px 15px;
+ padding:65px 15px;
 }
-.hero h2{font-size:30px}
-.hero p{color:#e0eaff}
+.hero h2{font-size:32px;margin-bottom:15px}
+.hero p{margin-bottom:25px}
 .btn{
  display:inline-block;
  background:#ffd66b;
  color:#10264b;
- padding:12px 20px;
+ padding:13px 22px;
  border-radius:8px;
  text-decoration:none;
  font-weight:bold;
 }
-section{padding:25px 15px}
-h2{text-align:center}
+section{padding:35px 15px}
+.heading{text-align:center;margin-bottom:25px}
+.heading h2{color:#10264b;font-size:25px}
 .products{
  display:grid;
  grid-template-columns:repeat(2,1fr);
- gap:14px;
+ gap:15px;
+ max-width:850px;
+ margin:auto;
 }
 .card{
  background:white;
- border-radius:12px;
- padding:12px;
+ border-radius:13px;
+ padding:18px 10px;
  text-align:center;
- box-shadow:0 3px 12px #0001;
+ box-shadow:0 4px 15px #0001;
 }
-.card img{
- width:100%;
- height:125px;
- object-fit:contain;
+.product-icon{
+ font-size:55px;
+ padding:18px;
+ background:#edf3ff;
+ border-radius:12px;
 }
-.card h3{font-size:16px}
-.card p{color:#64748b;font-size:13px}
+.card h3{margin:12px 0 8px}
+.card p{color:#64748b;font-size:13px;margin-bottom:13px}
 .order{
+ display:block;
  background:#087e48;
  color:white;
- padding:10px;
+ padding:11px;
  border-radius:7px;
  text-decoration:none;
- display:block;
+ font-size:14px;
+ font-weight:bold;
+}
+.about{
+ background:white;
+ text-align:center;
+ line-height:1.8;
 }
 .contact{
  background:#10264b;
  color:white;
  text-align:center;
- padding:25px 15px;
+ line-height:2;
+ padding:35px 15px;
 }
+.contact h2{color:#ffd66b}
 .contact a{color:#ffd66b}
 footer{
  background:#091a35;
  color:white;
  text-align:center;
- padding:15px;
+ padding:18px;
  font-size:13px;
+}
+@media(max-width:400px){
+ .products{gap:9px}
+ .card{padding:12px 7px}
+ .hero h2{font-size:27px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -99,219 +120,93 @@ footer{
 <nav>
 <a href="#home">Home</a>
 <a href="#products">Products</a>
+<a href="#about">About</a>
 <a href="#contact">Contact</a>
 </nav>
 
 <div class="hero" id="home">
 <h2>Welcome to Maa Santoshi Mobile</h2>
-<p>Mobiles, Accessories & More</p>
-<a class="btn" href="#products">Explore Products</a>
+<p>Mobiles | Accessories | More</p>
+<a href="#products" class="btn">Explore Products</a>
 </div>
 
 <section id="products">
+<div class="heading">
 <h2>Our Products</h2>
+<p>Explore Our Collection</p>
+</div>
+
 <div class="products">
 
 <div class="card">
-<img src="https://placehold.co/300x200?text=Smartphone" alt="Smartphone">
+<div class="product-icon">📱</div>
 <h3>Smartphones</h3>
-<p>Latest mobile phones</p>
-<a class="order" href="https://wa.me/918769878196?text=I%20want%20to%20enquire%20about%20Smartphones">Enquire Now</a>
+<p>Latest Mobile Phones</p>
+<a class="order" href="https://wa.me/918769878196?text=Smartphones%20ki%20jankari%20chahiye">Enquire Now</a>
 </div>
 
 <div class="card">
-<img src="https://placehold.co/300x200?text=Earphones" alt="Earphones">
+<div class="product-icon">🎧</div>
 <h3>Earphones</h3>
-<p>Audio accessories</p>
-<a class="order" href="https://wa.me/918769878196?text=I%20want%20to%20enquire%20about%20Earphones">Enquire Now</a>
+<p>Audio Accessories</p>
+<a class="order" href="https://wa.me/918769878196?text=Earphones%20ki%20jankari%20chahiye">Enquire Now</a>
 </div>
 
 <div class="card">
-<img src="https://placehold.co/300x200?text=Charger" alt="Charger">
+<div class="product-icon">🔌</div>
 <h3>Chargers</h3>
-<p>Charging accessories</p>
-<a class="order" href="https://wa.me/918769878196?text=I%20want%20to%20enquire%20about%20Chargers">Enquire Now</a>
+<p>Charging Accessories</p>
+<a class="order" href="https://wa.me/918769878196?text=Chargers%20ki%20jankari%20chahiye">Enquire Now</a>
 </div>
 
 <div class="card">
-<img src="https://placehold.co/300x200?text=Mobile+Cover" alt="Mobile cover">
+<div class="product-icon">📱</div>
 <h3>Mobile Covers</h3>
-<p>Stylish phone covers</p>
-<a class="order" href="https://wa.me/918769878196?text=I%20want%20to%20enquire%20about%20Mobile%20Covers">Enquire Now</a>
+<p>Stylish Phone Covers</p>
+<a class="order" href="https://wa.me/918769878196?text=Mobile%20covers%20ki%20jankari%20chahiye">Enquire Now</a>
+</div>
+
+<div class="card">
+<div class="product-icon">🔋</div>
+<h3>Power Banks</h3>
+<p>Power Accessories</p>
+<a class="order" href="https://wa.me/918769878196?text=Power%20banks%20ki%20jankari%20chahiye">Enquire Now</a>
+</div>
+
+<div class="card">
+<div class="product-icon">⌚</div>
+<h3>Smart Watches</h3>
+<p>Smart Gadgets</p>
+<a class="order" href="https://wa.me/918769878196?text=Smart%20watches%20ki%20jankari%20chahiye">Enquire Now</a>
 </div>
 
 </div>
+</section>
+
+<section class="about" id="about">
+<div class="heading">
+<h2>About Our Shop</h2>
+</div>
+<p>
+Welcome to Maa Santoshi Mobile.
+Your trusted destination for mobile phones
+and mobile accessories.
+</p>
 </section>
 
 <section class="contact" id="contact">
 <h2>Contact Us</h2>
 <p>MAA SANTOSHI MOBILE</p>
-<p>Phone: 8769878196</p>
-<p>Brahmno Ki Dhani, Baytu<!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Maa Santoshi Mobile</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f3f6fb;
- color:#17233c;
-}
-header{
- background:#10264b;
- color:white;
- padding:22px 15px;
- text-align:center;
-}
-header h1{margin:0;color:#ffd66b}
-nav{
- background:#183b70;
- padding:13px;
- text-align:center;
-}
-nav a{
- color:white;text-decoration:none;
- margin:0 9px;font-size:14px;
-}
-.hero{
- background:linear-gradient(135deg,#10264b,#2879d8);
- color:white;text-align:center;
- padding:45px 15px;
-}
-.hero h2{font-size:30px}
-.hero p{color:#e0eaff}
-.btn{
- display:inline-block;
- background:#ffd66b;
- color:#10264b;
- padding:12px 20px;
- border-radius:8px;
- text-decoration:none;
- font-weight:bold;
-}
-section{padding:25px 15px}
-h2{text-align:center}
-.products{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:14px;
-}
-.card{
- background:white;
- border-radius:12px;
- padding:12px;
- text-align:center;
- box-shadow:0 3px 12px #0001;
-}
-.card img{
- width:100%;
- height:125px;
- object-fit:contain;
-}
-.card h3{font-size:16px}
-.card p{color:#64748b;font-size:13px}
-.order{
- background:#087e48;
- color:white;
- padding:10px;
- border-radius:7px;
- text-decoration:none;
- display:block;
-}
-.contact{
- background:#10264b;
- color:white;
- text-align:center;
- padding:25px 15px;
-}
-.contact a{color:#ffd66b}
-footer{
- background:#091a35;
- color:white;
- text-align:center;
- padding:15px;
- font-size:13px;
-}
-</style>
-</head>
-<body>
-
-<header>
-<h1>MAA SANTOSHI MOBILE</h1>
-<p>Your Trusted Mobile Store</p>
-</header>
-
-<nav>
-<a href="#home">Home</a>
-<a href="#products">Products</a>
-<a href="#contact">Contact</a>
-</nav>
-
-<div class="hero" id="home">
-<h2>Welcome to Maa Santoshi Mobile</h2>
-<p>Mobiles, Accessories & More</p>
-<a class="btn" href="#products">Explore Products</a>
-</div>
-
-<section id="products">
-<h2>Our Products</h2>
-<div class="products">
-
-<div class="card">
-<img src="https://placehold.co/300x200?text=Smartphone" alt="Smartphone">
-<h3>Smartphones</h3>
-<p>Latest mobile phones</p>
-<a class="order" href="https://wa.me/918769878196?text=I%20want%20to%20enquire%20about%20Smartphones">Enquire Now</a>
-</div>
-
-<div class="card">
-<img src="https://placehold.co/300x200?text=Earphones" alt="Earphones">
-<h3>Earphones</h3>
-<p>Audio accessories</p>
-<a class="order" href="https://wa.me/918769878196?text=I%20want%20to%20enquire%20about%20Earphones">Enquire Now</a>
-</div>
-
-<div class="card">
-<img src="https://placehold.co/300x200?text=Charger" alt="Charger">
-<h3>Chargers</h3>
-<p>Charging accessories</p>
-<a class="order" href="https://wa.me/918769878196?text=I%20want%20to%20enquire%20about%20Chargers">Enquire Now</a>
-</div>
-
-<div class="card">
-<img src="https://placehold.co/300x200?text=Mobile+Cover" alt="Mobile cover">
-<h3>Mobile Covers</h3>
-<p>Stylish phone covers</p>
-<a class="order" href="https://wa.me/918769878196?text=I%20want%20to%20enquire%20about%20Mobile%20Covers">Enquire Now</a>
-</div>
-
-</div>
-</section>
-
-<section class="contact" id="contact">
-<h2>Contact Us</h2>
-<p>MAA SANTOSHI MOBILE</p>
-<p>Phone: 8769878196</p>
-<p>Brahmno Ki Dhani, Baytu, Barmer, Rajasthan 344703</p>
-<a href="https://wa.me/918769878196" class="btn">WhatsApp Us</a>
+<p>📞 8769878196</p>
+<p>📍 Brahmno Ki Dhani, Baytu, Barmer, Rajasthan 344703</p>
+<br>
+<a class="btn" href="https://wa.me/918769878196">
+Chat on WhatsApp
+</a>
 </section>
 
 <footer>
-<p>� 2026 Maa Santoshi Mobile</p>
-<p>Thank You for Visiting!</p>
-</footer>
-
-</body>
-</html>, Rajasthan 344703</p>
-<a href="https://wa.me/918769878196" class="btn">WhatsApp Us</a>
-</section>
-
-<footer>
-<p>� 2026 Maa Santoshi Mobile</p>
+<p>© 2026 Maa Santoshi Mobile</p>
 <p>Thank You for Visiting!</p>
 </footer>
 
